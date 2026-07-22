@@ -43,6 +43,19 @@ PETSc, and Gmsh available. A typical setup is an official DOLFINx environment
 or container with the remaining Python dependencies installed from
 `requirements.txt`.
 
+The repository was last checked with the following package versions:
+
+```text
+dolfinx  0.10.0.post2
+basix    0.10.0
+ufl      2025.2.0.post0
+petsc4py 3.24.0
+mpi4py   4.1.1
+gmsh     4.14.0
+numpy    2.2.6
+scipy    1.16.3
+```
+
 ```bash
 python -m pip install -r requirements.txt
 ```
