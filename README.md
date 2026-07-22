@@ -1,10 +1,9 @@
 # Rising Bubble FEM Solver
 
-This repository contains a body-fitted finite element implementation for the
-two-dimensional rising bubble benchmark. The code was developed for the Hysing
-Case 1 benchmark and includes the main solver, basic verification tests,
-post-processing utilities, and selected diagnostic routines used to investigate
-the moving-interface pipeline.
+This is a body-fitted finite element implementation of the two-dimensional
+Hysing rising bubble benchmark. The repository includes the main solver, the
+Case 1 benchmark runner, basic verification tests, post-processing scripts, and
+selected diagnostics for the moving-interface pipeline.
 
 ## Overview
 
@@ -31,18 +30,17 @@ corresponds to Hysing Case 1 with
 - angular curvature reconstruction,
 - geometric area correction enabled.
 
-The initial body-fitted mesh is generated with Gmsh. During the time-stepping
-simulation, the updated level-set field is remeshed with the two-dimensional
-Mmg wrapper provided in `mmg/`.
+The initial body-fitted mesh is generated with Gmsh. During time stepping, the
+updated level-set field is remeshed with the two-dimensional Mmg wrapper in
+`mmg/`.
 
 ## Installation
 
-The code should be run inside a Python environment with FEniCSx/DOLFINx,
-PETSc, Gmsh, and Mmg available. A typical setup is an official DOLFINx
-environment or container with the remaining Python dependencies installed from
-`requirements.txt`.
+Use a Python environment with FEniCSx/DOLFINx, PETSc, Gmsh, and Mmg available.
+An official DOLFINx environment or container is a good starting point; install
+the remaining Python dependencies from `requirements.txt`.
 
-The repository was last checked with the following package versions:
+The current version was checked with:
 
 ```text
 dolfinx  0.10.0.post2
@@ -64,7 +62,7 @@ on the FEniCSx installation method, packages such as `dolfinx`, `petsc4py`,
 `mpi4py`, `basix`, and `ufl` may already be provided by the environment.
 
 The default benchmark uses the local Mmg C wrapper. After installing the Mmg
-shared libraries, build the wrapper once from the repository root:
+shared libraries, build the wrapper once:
 
 ```bash
 cd mmg
@@ -72,8 +70,7 @@ make
 cd ..
 ```
 
-This creates `mmg/libmmg2d_interface.so`, which is loaded by
-`src/moving_mesh.py` during the remeshing step.
+The benchmark loads `mmg/libmmg2d_interface.so` during remeshing.
 
 ## Running the Benchmark
 
