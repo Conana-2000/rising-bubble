@@ -21,6 +21,8 @@ script:
 - area correction enabled
 - Navier--Stokes advection velocity for the level-set update via
   `DONAT_ADV_VELOCITY=ns`
+- initial mesh generated with Gmsh
+- time-step remeshing performed through the local Mmg wrapper
 
 The spline-curvature comparison can be generated with:
 
@@ -34,6 +36,14 @@ The default angular run writes
 `results/benchmark_case1_h0.0250_n400_spline_alpha50.npz` and ParaView output
 under `output_risingBubble_spline/`, which avoids overwriting the default field
 output.
+
+Before running the default case, make sure the local Mmg wrapper has been built:
+
+```bash
+cd mmg
+make
+cd ..
+```
 
 For quick smoke tests, temporarily reduce `NUM_STEPS`, `END_TIME`, and the mesh
 size constants at the top of `benchmark_rising_bubble.py`.

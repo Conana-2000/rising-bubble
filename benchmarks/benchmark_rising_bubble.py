@@ -202,7 +202,7 @@ with progress_live(reporter):
         domain, cell_markers, facet_markers = mm.move_domain(
             system_n,
             sim_data,
-            remeshing_method="Default",
+            remeshing_method="Mmg",
             reporter=reporter,
             target_area=target_area if AREA_CORRECTION else None)
 

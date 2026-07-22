@@ -31,16 +31,15 @@ corresponds to Hysing Case 1 with
 - angular curvature reconstruction,
 - geometric area correction enabled.
 
-The default remeshing path uses the built-in level-set based remeshing routine
-in `src/moving_mesh.py`. The source file still contains optional Mmg interface
-code inherited from the original project, but the prepared benchmark script does
-not require a local Mmg wrapper.
+The initial body-fitted mesh is generated with Gmsh. During the time-stepping
+simulation, the updated level-set field is remeshed with the two-dimensional
+Mmg wrapper provided in `mmg/`.
 
 ## Installation
 
 The code should be run inside a Python environment with FEniCSx/DOLFINx,
-PETSc, and Gmsh available. A typical setup is an official DOLFINx environment
-or container with the remaining Python dependencies installed from
+PETSc, Gmsh, and Mmg available. A typical setup is an official DOLFINx
+environment or container with the remaining Python dependencies installed from
 `requirements.txt`.
 
 The repository was last checked with the following package versions:
@@ -63,6 +62,18 @@ python -m pip install -r requirements.txt
 The requirements file lists the Python packages used by the scripts. Depending
 on the FEniCSx installation method, packages such as `dolfinx`, `petsc4py`,
 `mpi4py`, `basix`, and `ufl` may already be provided by the environment.
+
+The default benchmark uses the local Mmg C wrapper. After installing the Mmg
+shared libraries, build the wrapper once from the repository root:
+
+```bash
+cd mmg
+make
+cd ..
+```
+
+This creates `mmg/libmmg2d_interface.so`, which is loaded by
+`src/moving_mesh.py` during the remeshing step.
 
 ## Running the Benchmark
 

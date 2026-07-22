@@ -2989,6 +2989,11 @@ def mmg_implicit_meshing_2d(u, simulation_parameters, facet_markers):
     # State the correct path to the mmg wrapper
     lib_name = 'mmg/libmmg2d_interface.so'
     lib_path = os.path.abspath(lib_name)
+    if not os.path.exists(lib_path):
+        raise FileNotFoundError(
+            f"Missing Mmg wrapper library: {lib_path}. "
+            "Build it with 'cd mmg && make' before running Mmg remeshing."
+        )
     mmg_lib = ctypes.CDLL(lib_path)
 
     # Define the c function signature
@@ -3246,6 +3251,11 @@ def mmg_implicit_meshing_3d(u,simulation_parameters, facet_markers):
     # State the correct path to the mmg wrapper
     lib_name = 'mmg/libmmg3d_interface.so'
     lib_path = os.path.abspath(lib_name)
+    if not os.path.exists(lib_path):
+        raise FileNotFoundError(
+            f"Missing Mmg wrapper library: {lib_path}. "
+            "Build it with 'cd mmg && make' before running Mmg remeshing."
+        )
     mmg_lib = ctypes.CDLL(lib_path)
 
     # Define the c function signature
