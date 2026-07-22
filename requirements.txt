@@ -1,0 +1,10 @@
+numpy
+scipy
+matplotlib
+rich
+gmsh
+mpi4py
+petsc4py
+fenics-dolfinx
+basix
+ufl

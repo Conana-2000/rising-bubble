@@ -1,0 +1,47 @@
+__pycache__/
+*.py[cod]
+*.so
+
+# Python and local environments
+.venv/
+venv/
+.env
+.pytest_cache/
+.mypy_cache/
+
+# Editor and agent-local files
+.vscode/
+.idea/
+.codex/
+.agents/
+
+# Simulation outputs
+results/
+figures/
+logs/
+exports/
+output*/
+snapshots/
+
+# Local exploratory backend
+benchmarks/hysing_case1_default.py
+
+# ParaView / mesh / large generated artifacts
+*.vtu
+*.pvtu
+*.pvd
+*.xdmf
+*.h5
+*.msh
+*.mesh
+*.sol
+*.vtk
+
+# Logs and archives
+*.log
+*.tar
+*.tar.gz
+*.zip
+
+# OS
+.DS_Store
