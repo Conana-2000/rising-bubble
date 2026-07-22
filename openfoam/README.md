@@ -57,6 +57,11 @@ effectively two-dimensional.
 
 ## Run the baseline case
 
+The baseline run uses the standard OpenFOAM solver `interFoam`.  In this setup,
+`interFoam` provides the main time loop and reads the case dictionaries in
+`0/`, `constant/`, and `system/` for the initial fields, material properties,
+discretization schemes, and time-stepping controls.
+
 Inside the OpenFOAM container:
 
 ```bash
@@ -106,7 +111,9 @@ The custom solver/library source is in
 customSolvers/incompressibleVoFInterfaceBias/
 ```
 
-The files to keep under version control are the source files and
+This custom source is included for diagnostic/development continuity.  It is
+not required for the baseline run above, which uses the standard `interFoam`
+solver.  The files to keep under version control are the source files and
 `Make/files`, `Make/options`. Generated folders such as `lnInclude/` and
 `Make/linux64GccDPInt32Opt/` should not be committed.
 
@@ -138,4 +145,3 @@ This folder stores the reproducible OpenFOAM case and analysis scripts, not the
 full generated data archive. To keep the main repository lightweight, large
 result folders and ParaView exports should be shared outside git if exact
 output data are required.
-
